@@ -1,0 +1,2 @@
+/home/jdgv/Documents/Tareas_JD/Astrofagasta/Magister/Tesis/Repositorio_Github/QSOs-AD-ML/Outputs/Light_Curve_Generator/test50000_parallel_LC.npz filter=lfs diff=lfs merge=lfs -text
+Outputs/Light_Curve_Generator/test50000_parallel_LC.npz filter=lfs diff=lfs merge=lfs -text
