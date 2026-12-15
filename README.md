@@ -19,20 +19,20 @@ The framework is designed to work with synthetic light curves that incorporate o
 
 ## Repository Structure
 
-The repository currently contains three main Python scripts:
+The repository currently contains three main Python scripts, and 2 folders:
 
 ```text
-quasar-microlensing-ML/
+QSOs-Ad-ML/
 │
-├── generate_light_curves.py
-├── extract_statistical_features.py
-├── rnn_autoencoder.py
+├── LightCurve_Generator_parallel.py
+├── Statistical_Features_Extractor_parallel.py
+├── rnn_autoencoder_parallel_64h_2layers_latent9.py
+├── Magnification_Maps
+├── Outputs
 │
 ├── README.md
 ```
 ### 1. Light-Curve Generation
-
-**File:** `generate_light_curves.py`
 
 This script generates synthetic gravitational microlensing light curves from numerical magnification maps.
 
@@ -52,8 +52,6 @@ The main functionalities include:
 The generated datasets provide the input for the subsequent parametrization and machine-learning stages.
 
 ### 2. Statistical Feature Extraction
-
-**File:** `extract_statistical_features.py`
 
 This script extracts manually engineered descriptors from the synthetic microlensing light curves.
 
@@ -76,8 +74,6 @@ The resulting feature vectors provide a compact, interpretable representation of
 
 ### 3. Autoencoder-Based Latent Representation
 
-**File:** `rnn_autoencoder.py`
-
 This script implements an autoencoder architecture based on recurrent neural networks (GRUs) to learn compact representations of microlensing light curves.
 
 Unlike the statistical parametrization, this approach does not require manually defining the descriptors. Instead, the neural network learns a compressed representation by reconstructing the input light curves through a lower-dimensional latent space.
@@ -90,11 +86,19 @@ The main functionalities include:
 - Extracting latent-space representations from the trained encoder.
 - Saving the learned representations for subsequent analysis.
 
-The latent representation is currently designed as a low-dimensional feature vector (e.g., eight dimensions) for each light curve.
+The latent representation is currently designed as a low-dimensional feature vector (e.g., nine dimensions) for each light curve.
 
 These vectors can be used as inputs to supervised regression algorithms, allowing a direct comparison between learned representations and manually engineered statistical features.
 
 The two parametrization strategies are intended to be evaluated under equivalent simulation conditions and regression frameworks. This will allow their predictive performance, robustness to observational effects, and computational requirements to be compared.
+
+### 4. Magnification_Maps
+
+Magnification maps and metadata obtained using the FMM +IPM algorithm.
+
+### 5. Outputs
+
+File outputs for each of the three Python scripts.
 
 ## Scientific Motivation
 
